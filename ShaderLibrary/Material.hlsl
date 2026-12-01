@@ -35,9 +35,10 @@ struct Material
 	half alphaThreshold;
 	bool alphaClip;
 	bool twoSided;
+	bool hasSnow;
 };
 
-Material CreateMaterial(half3 albedo = 1.0, half roughness = 1.0, half3 normal = half3(0.0, 1.0, 0.0), half metallic = 0.0, half occlusion = 1.0, half opacity = 1.0, half3 emission = 0.0, bool hasMetallic = false, bool isBackface = false, half ior = 1.5, bool applyUnderwaterFog = true, bool refractedEnvironment = false, half translucency = 0.0, bool isFade = false, half3 bentNormal = half3(0.0, 1.0, 0.0), half alphaThreshold = 0.5, bool alphaClip = false, bool twoSided = false)
+Material CreateMaterial(half3 albedo = 1.0, half roughness = 1.0, half3 normal = half3(0.0, 1.0, 0.0), half metallic = 0.0, half occlusion = 1.0, half opacity = 1.0, half3 emission = 0.0, bool hasMetallic = false, bool isBackface = false, half ior = 1.5, bool applyUnderwaterFog = true, bool refractedEnvironment = false, half translucency = 0.0, bool isFade = false, half3 bentNormal = half3(0.0, 1.0, 0.0), half alphaThreshold = 0.5, bool alphaClip = false, bool twoSided = false, bool hasSnow = false)
 {
 	Material material;
 	material.albedo = albedo;
@@ -58,6 +59,7 @@ Material CreateMaterial(half3 albedo = 1.0, half roughness = 1.0, half3 normal =
 	material.alphaThreshold = alphaThreshold;
 	material.alphaClip = alphaClip;
 	material.twoSided = twoSided;
+	material.hasSnow = hasSnow;
 	return material;
 }
 
