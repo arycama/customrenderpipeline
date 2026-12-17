@@ -270,9 +270,9 @@ namespace CustomRenderPipeline
                     ScriptableRenderContext.EmitGeometryForCamera(camera);
 
 #if UNITY_EDITOR
-                ScriptableRenderContext.EmitWorldGeometryForSceneView(camera);
+                if (camera.cameraType == CameraType.SceneView)
+                    ScriptableRenderContext.EmitWorldGeometryForSceneView(camera);
 #endif
-
             }
 
 #if ENABLE_XR_MODULE
