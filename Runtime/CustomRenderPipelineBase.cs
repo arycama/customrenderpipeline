@@ -265,12 +265,14 @@ namespace CustomRenderPipeline
                     AddViewParameter(new(camera.worldToCameraMatrix, camera.projectionMatrix, null, null));
                 }
 
-#if UNITY_EDITOR
-                if (camera.cameraType == CameraType.SceneView)
-                    ScriptableRenderContext.EmitWorldGeometryForSceneView(camera);
-                else
-#endif
+                // Only call this for non-game cameras, otherwise it will cause UI to be drawn twice
+                if (camera.cameraType == CameraType.Reflection || camera.cameraType == CameraType.Preview)
                     ScriptableRenderContext.EmitGeometryForCamera(camera);
+
+#if UNITY_EDITOR
+                ScriptableRenderContext.EmitWorldGeometryForSceneView(camera);
+#endif
+
             }
 
 #if ENABLE_XR_MODULE
@@ -343,7 +345,7 @@ namespace CustomRenderPipeline
 
                 context.Submit();
             }
-            catch(Exception)
+            catch (Exception)
             {
 
             }
